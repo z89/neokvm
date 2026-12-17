@@ -1,0 +1,31 @@
+#!/bin/sh
+# Gives one group write access to the "disable" file of the USB socket that a
+# USB video capture device is plugged into, so neokvmd can power cycle the
+# card without root. udev runs this each time a USB video device appears, so
+# the permission follows the card to whichever socket it is in.
+#
+# Usage: neokvm-capture-port /sys/devices/.../video4linux/videoN
+# The group is "video" unless NEOKVM_CAPTURE_GROUP is set.
+set -u
+dev=${1:?usage: neokvm-capture-port /sys/devices/.../video4linux/videoN}
+group=${NEOKVM_CAPTURE_GROUP:-video}
+port=$dev/device/../port
+
+# The kernel adds the "port" link a moment after the video device, so wait
+# up to 2 seconds for it.
+n=0
+while [ ! -e "$port/disable" ] && [ "$n" -lt 20 ]; do
+	sleep 0.1
+	n=$((n + 1))
+done
+if [ ! -e "$port/disable" ]; then
+	echo "neokvm-capture-port: no disable file under $port" >&2
+	exit 1
+fi
+
+rc=0
+for f in "$port/disable" "$port/peer/disable"; do
+	[ -e "$f" ] || continue
+	chgrp "$group" "$f" && chmod g+w "$f" || rc=1
+done
+exit $rc

@@ -1,0 +1,31 @@
+# Runs the Go test tool (dist/keysctl-amd64) against the real firmware core
+# (out/keys_sim) over a pseudo terminal. Usage: python3 interop.py LOGFILE
+import os, pty, subprocess, sys, time, tty
+root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..','..'))
+m,s=pty.openpty(); tty.setraw(s); port=os.ttyname(s)
+log=open(sys.argv[1],'wb')
+sim=subprocess.Popen([root+'/firmware/keys/test/out/keys_sim'],stdin=m,stdout=m,stderr=log)
+def run(*a,pause=0.0):
+    r=subprocess.run([root+'/dist/keysctl-amd64','--port',port,*a],capture_output=True,text=True,timeout=30)
+    out=(r.stdout+r.stderr).strip().split('\n')
+    print('$',' '.join(a),'-> exit',r.returncode); [print('   ',l) for l in out[-2:]]
+    log.write(('--- after: '+' '.join(a)+'\n').encode()); log.flush()
+    if pause: time.sleep(pause); log.write(b'--- pause over\n'); log.flush()
+run('status')
+run('blocked-test')
+run('key','--hold','50ms','ctrl+alt+f2')
+run('type','Hi, a1!')
+run('key','ctrl+alt+delete')
+run('move','300','-5')
+run('wheel','-1')
+run('moveto','0.5','0.25')
+run('click','left')
+run('media','0xe9')
+run('media','0x30')
+run('guarded','cad','--confirm')
+run('guarded','cad')
+run('hold','--for','300ms','--abandon','a',pause=0.7)
+run('layout','simple')
+run('moveto','0.5','0.5')
+run('layout','full')
+sim.terminate()

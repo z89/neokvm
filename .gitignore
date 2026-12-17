@@ -1,0 +1,13 @@
+# build output
+dist/
+firmware/keys/build/
+firmware/keys/test/out/
+
+# fetched dependencies
+firmware/.deps/
+
+# caches and local files
+__pycache__/
+*.pyc
+*.log
+.env

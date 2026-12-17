@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>neokvm</title>
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="tabs">
+  <span class="brand">neokvm</span>
+  <button data-tab="overview">Overview</button>
+  <button data-tab="video">Video</button>
+  <button data-tab="console">Console</button>
+  <button data-tab="both">Video + Console</button>
+  <button data-tab="power">Power</button>
+  <button data-tab="keys">Keys and mouse</button>
+  <button data-tab="drive">Virtual drive</button>
+  <span class="nav-right">
+    <span id="fps-note" class="pill lv-none" hidden><span class="pill-dot"></span><span id="fps-val">–</span><span class="pill-unit">fps</span></span>
+    <label class="switch" title="Switches every measurement off: the frame counter, the delay figures and the picture timer"><input id="metrics-on" type="checkbox" checked><span class="switch-track"></span><span class="switch-text">Metrics</span></label>
+  </span>
+</nav>
+
+<main>
+  <section id="tab-overview" class="panel">
+    <table id="status">
+      <thead><tr><th>Feature</th><th>State</th><th>Detail</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted" id="status-note">Loading status.</p>
+    <p class="muted" id="build-note"></p>
+  </section>
+
+  <section id="tab-video" class="panel"><div class="slot" data-slot="video"></div></section>
+  <section id="tab-console" class="panel"><div class="slot" data-slot="console"></div></section>
+  <section id="tab-both" class="panel split">
+    <div class="slot" data-slot="video"></div>
+    <div class="slot" data-slot="console"></div>
+  </section>
+
+  <section id="tab-power" class="panel"><p class="placeholder">Power control: not wired in yet.</p></section>
+  <section id="tab-keys" class="panel keys">
+    <div class="keys-head">
+    <div class="keys-head-left">
+    <div class="bar keys-bar">
+      <span id="keys-control-state" class="muted"></span>
+      <span id="keys-state" class="keys-state"></span>
+    </div>
+    <div class="bar keys-bar">
+      <span class="bar-group">
+        <span class="bar-label">Mouse</span>
+        <select id="keys-mode" data-needs-control title="Absolute: the target's pointer follows yours. Relative: for a target that ignores an absolute pointer; the mouse locks to the picture.">
+          <option value="1">absolute</option>
+          <option value="0">relative</option>
+        </select>
+      </span>
+      <span class="bar-group">
+        <button id="keys-fullscreen" data-icon="⛶" title="Show only the picture. System keys such as Escape and Super then go to the target where the browser allows it.">Full screen</button>
+      </span>
+      <span id="keys-focus-hint" class="keys-hint"></span>
+    </div>
+    </div>
+    <div id="keys-stats" class="keys-stats" hidden title="Averages over the last 5 seconds. Keyboard and mouse: from your input until the KVM's USB keyboard and mouse board holds it for the target, which collects it within 1 ms. Input to picture: from your input until the picture changes, measured only when the picture was still."></div>
+    </div>
+    <div class="keys-main">
+      <div class="slot" data-slot="video"></div>
+      <aside class="keys-side">
+        <div id="keys-msgs" class="keys-msgs" aria-live="polite"></div>
+
+        <details class="side" id="side-shortcuts">
+          <summary title="Keys your browser or desktop keeps for itself. Each is pressed and released on the target, and the messages say whether it reached the target's USB port and changed the screen."><span class="side-icon">⌨️</span>Shortcuts<span class="side-hint">ready-made, built or typed</span></summary>
+          <div class="side-body">
+            <div id="keys-shortcut-groups"></div>
+            <details class="sub" id="keys-builder">
+              <summary>Build a combination<span class="side-hint">pick modifiers, then a key</span></summary>
+              <div id="keys-build-mods" class="keys-buttons four"></div>
+              <div id="keys-build-fn" class="keys-buttons six"></div>
+              <div id="keys-build-named" class="keys-buttons four"></div>
+              <div id="keys-build-chars" class="keys-buttons ten"></div>
+            </details>
+            <div class="side-label">Any other</div>
+            <div class="keys-row">
+              <input id="keys-shortcut-text" type="text" placeholder="ctrl+shift+esc" autocomplete="off" spellcheck="false" aria-label="Shortcut to send">
+              <button id="keys-shortcut-send" data-needs-control>Send</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="side" id="side-text">
+          <summary title="Types the text on the target key by key, in place of a clipboard."><span class="side-icon">📋</span>Type text<span class="side-hint">paste by typing</span></summary>
+          <div class="side-body">
+            <textarea id="keys-text" rows="4" spellcheck="false" autocomplete="off" placeholder="Text to type on the target. The target must use the US keyboard layout."></textarea>
+            <div class="keys-row">
+              <button id="keys-text-type" data-needs-control>Type</button>
+              <button id="keys-text-stop" data-needs-control>Stop</button>
+              <label class="muted"><input id="keys-text-slow" type="checkbox"> slow</label>
+            </div>
+            <div id="keys-text-out" class="side-out"></div>
+          </div>
+        </details>
+
+        <details class="side" id="side-guarded">
+          <summary title="Keys that can restart, switch off or suspend the target."><span class="side-icon">⚠️</span>Guarded actions<span class="side-hint">6 keys, each needs its word</span></summary>
+          <div class="side-body">
+            <div id="keys-guarded"></div>
+          </div>
+        </details>
+
+        <details class="side" id="side-media">
+          <summary><span class="side-icon">🔊</span>Media keys<span class="side-hint">volume and playback</span></summary>
+          <div class="side-body">
+            <div id="keys-media" class="keys-buttons three"></div>
+          </div>
+        </details>
+
+        <details class="side" id="side-usb">
+          <summary title="Both make the target see its keyboard and mouse unplugged for 1 second."><span class="side-icon">🔌</span>USB keyboard and mouse<span class="side-hint">layout, replug</span></summary>
+          <div class="side-body">
+            <div class="keys-row">
+              <select id="keys-layout" data-needs-control aria-label="USB layout">
+                <option value="0">full layout</option>
+                <option value="1">simple layout</option>
+              </select>
+              <button id="keys-layout-apply" data-needs-control>Apply layout</button>
+            </div>
+            <div class="keys-row">
+              <button id="keys-reconnect" data-needs-control>Replug keyboard and mouse</button>
+            </div>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section id="tab-drive" class="panel"><p class="placeholder">Virtual drive: hardware not built yet.</p></section>
+</main>
+
+<!-- Moved into whichever slot the active tab shows. -->
+<div id="parking" hidden>
+  <div id="video-box" class="box">
+    <div class="bar video-bar">
+      <span class="bar-group">
+        <span class="bar-label">Stream</span>
+        <select id="video-stream" title="How the picture is sent. H.264 uses far less data. MJPEG is the fallback and works everywhere.">
+          <option value="h264">H.264</option>
+          <option value="mjpeg">MJPEG</option>
+        </select>
+      </span>
+      <span class="bar-group">
+        <span class="bar-label">Mode</span>
+        <select id="video-mode" title="Picture size and frames per second asked of the capture card">
+          <optgroup label="1920 x 1080">
+            <option value="1920x1080@60">1080p · 60 fps</option>
+            <option value="1920x1080@50">1080p · 50 fps</option>
+            <option value="1920x1080@30">1080p · 30 fps</option>
+          </optgroup>
+          <optgroup label="1280 x 720">
+            <option value="1280x720@60">720p · 60 fps</option>
+            <option value="1280x720@50">720p · 50 fps</option>
+            <option value="1280x720@30">720p · 30 fps</option>
+          </optgroup>
+        </select>
+      </span>
+      <span class="bar-group">
+        <button id="video-reload" title="Load the picture stream again" data-icon="⟳">Reload</button>
+        <a class="btn" href="video/snapshot" target="_blank" rel="noopener" title="Open one still picture in a new tab" data-icon="📷">Snapshot</a>
+      </span>
+      <span class="bar-group">
+        <span class="bar-label">No picture?</span>
+        <button id="video-replug" data-icon="🖥️" disabled>Replug screen</button>
+        <button id="video-power-cycle" title="Capture card socket unknown" data-icon="🔌">Restart USB link</button>
+      </span>
+      <span class="bar-msgs">
+        <span id="video-state" class="bar-alert"></span>
+        <span id="video-power" class="bar-note"></span>
+      </span>
+    </div>
+    <div class="video-frame"><img id="video-img" alt="video stream"><video id="video-rtc" autoplay muted playsinline hidden></video><div id="keys-frame-note" class="frame-note" hidden></div><div id="keys-frame-stats" class="frame-stats" hidden></div></div>
+  </div>
+  <div id="console-box" class="box">
+    <div class="bar">
+      <button id="console-reconnect">Reconnect</button>
+      <a href="/logs.html" target="_blank" rel="noopener">Logs</a>
+      <span id="console-state" class="muted"></span>
+    </div>
+    <div id="term"></div>
+  </div>
+</div>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="keys-map.js"></script>
+<script src="keys-stats.js"></script>
+<script src="picture.js"></script>
+<script src="keys.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

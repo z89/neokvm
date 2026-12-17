@@ -1,0 +1,8 @@
+# neokvm: when a USB video capture device appears, let the video group write
+# the "disable" file of the USB socket it is plugged into. No socket, vendor
+# or product is named, so the rule follows the card.
+ACTION=="add", SUBSYSTEM=="video4linux", SUBSYSTEMS=="usb", RUN+="/usr/local/sbin/neokvm-capture-port %S%p"
+
+# neokvm: let the video group use the control (HID) interface of the capture
+# cards whose chip can replug the screen (MacroSilicon MS2130 and MS2131).
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="345f", ATTRS{idProduct}=="2130|2131", GROUP="video", MODE="0660"

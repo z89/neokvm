@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1900" height="1830" viewBox="0 0 1900 1830" font-family="DejaVu Sans, sans-serif">
+<rect x="0.0" y="0.0" width="1900.0" height="1830.0" rx="0" fill="#ffffff" fill-opacity="1.0" stroke="none" stroke-width="0"/>
+<text x="30.0" y="40.0" font-size="25" text-anchor="start" font-weight="bold" fill="#111">KVM-ELE-001 rev E. Front panel link: all four optocouplers inside the KVM box (rough sketch)</text>
+<text x="30.0" y="66.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#444">No board sits at the target. One fixed Cat5e cable leaves the back panel and ends in one keyed 10-pin block on the target's front panel header (see its board manual).</text>
+<text x="30.0" y="86.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#c62828">The orange and green pairs are the target's own power button and reset lines. Joining the two wires of either pair presses that button, so the build steps below are part of the design.</text>
+<text x="30.0" y="106.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#c62828">The box is not electrically separate from the target. The HDMI, USB and serial leads join the two grounds. Only the front panel lines pass through optocouplers.</text>
+<rect x="40.0" y="130.0" width="950.0" height="795.0" rx="6" fill="#f4f4f4" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="54.0" y="152.0" font-size="13" text-anchor="start" font-weight="bold" fill="#111">KVM box</text>
+<rect x="60.0" y="160.0" width="520.0" height="730.0" rx="4" fill="#ffe0b2" fill-opacity="1.0" stroke="#222" stroke-width="1.3"/>
+<text x="320.0" y="180.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">control board, on the shelf</text>
+<rect x="70.0" y="205.0" width="130.0" height="675.0" rx="3" fill="#ffcc80" fill-opacity="1.0" stroke="#222" stroke-width="1.1"/>
+<text x="135.0" y="222.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#444">RP2040-Zero</text>
+<rect x="610.0" y="160.0" width="350.0" height="730.0" rx="4" fill="#fff3b0" fill-opacity="1.0" stroke="#222" stroke-width="1.3"/>
+<text x="785.0" y="180.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">opto board: 4 x 4N35 and two 2.2 k</text>
+<rect x="602.0" y="150.0" width="366.0" height="750.0" rx="6" fill="none" fill-opacity="1.0" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="785.0" y="146.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#c62828">closed insulating sleeve</text>
+<text x="60.0" y="914.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">Between the boards: four wires for the A and B LEDs (pin 1 and pin 2 of each), and GP4, GP5 and ground for C and D.</text>
+<rect x="700.0" y="213.0" width="170.0" height="136.0" rx="3" fill="#fffbe0" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="785.0" y="205.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">D  disk LED sense (4N35)</text>
+<text x="706.0" y="239.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">6 base</text>
+<text x="864.0" y="239.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">LED + 1</text>
+<text x="706.0" y="289.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">5 collector</text>
+<text x="864.0" y="289.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">LED - 2</text>
+<text x="706.0" y="339.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">4 emitter</text>
+<text x="864.0" y="339.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">nc 3</text>
+<polyline points="700.0,235.0 684.0,235.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="681.0" cy="235.0" r="3.0" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="694.0" y="226.0" font-size="10" text-anchor="end" font-weight="normal" fill="#e65100">own cut strip</text>
+<text x="192.0" y="289.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP5 in</text>
+<circle cx="200.0" cy="285.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<polyline points="200.0,285.0 700.0,285.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="212.0" y="277.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#555">disk LED sense, pull-up on</text>
+<polyline points="700.0,335.0 670.0,335.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="670.0,335.0 670.0,345.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="658.0,345.0 682.0,345.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="662.0,349.0 678.0,349.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="666.0,353.0 674.0,353.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="670.0" y="371.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#555">box ground</text>
+<polyline points="870.0,235.0 890.0,235.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="228.0" width="44.0" height="14.0" rx="1" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="912.0" y="223.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">2.2 k</text>
+<polyline points="934.0,235.0 990.0,235.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="870.0,285.0 990.0,285.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="700.0" y="388.0" width="170.0" height="136.0" rx="3" fill="#fffbe0" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="785.0" y="380.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">C  power LED sense (4N35)</text>
+<text x="706.0" y="414.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">6 base</text>
+<text x="864.0" y="414.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">LED + 1</text>
+<text x="706.0" y="464.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">5 collector</text>
+<text x="864.0" y="464.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">LED - 2</text>
+<text x="706.0" y="514.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">4 emitter</text>
+<text x="864.0" y="514.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">nc 3</text>
+<polyline points="700.0,410.0 684.0,410.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="681.0" cy="410.0" r="3.0" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="694.0" y="401.0" font-size="10" text-anchor="end" font-weight="normal" fill="#e65100">own cut strip</text>
+<text x="192.0" y="464.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP4 in</text>
+<circle cx="200.0" cy="460.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<polyline points="200.0,460.0 700.0,460.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="212.0" y="452.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#555">power LED sense, pull-up on</text>
+<polyline points="700.0,510.0 670.0,510.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="670.0,510.0 670.0,520.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="658.0,520.0 682.0,520.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="662.0,524.0 678.0,524.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="666.0,528.0 674.0,528.0" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="670.0" y="546.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#555">box ground</text>
+<polyline points="870.0,410.0 890.0,410.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="890.0" y="403.0" width="44.0" height="14.0" rx="1" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="912.0" y="398.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">2.2 k</text>
+<polyline points="934.0,410.0 990.0,410.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="870.0,460.0 990.0,460.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="700.0" y="568.0" width="170.0" height="136.0" rx="3" fill="#fffbe0" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="785.0" y="560.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">B  reset (4N35)</text>
+<text x="706.0" y="594.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">1 LED +</text>
+<text x="864.0" y="594.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">base 6</text>
+<text x="706.0" y="644.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">2 LED -</text>
+<text x="864.0" y="644.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">collector 5</text>
+<text x="706.0" y="694.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">3 nc</text>
+<text x="864.0" y="694.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">emitter 4</text>
+<polyline points="870.0,590.0 886.0,590.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="889.0" cy="590.0" r="3.0" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="876.0" y="581.0" font-size="10" text-anchor="start" font-weight="normal" fill="#e65100">own cut strip</text>
+<text x="192.0" y="594.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP14 drive</text>
+<circle cx="200.0" cy="590.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="192.0" y="644.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP15 return</text>
+<circle cx="200.0" cy="640.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<polyline points="200.0,590.0 218.0,590.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="218.0" y="581.0" width="40.0" height="18.0" rx="3" fill="#333" fill-opacity="1.0" stroke="#111" stroke-width="1"/>
+<circle cx="228.0" cy="590.0" r="3.2" fill="#d4af37" fill-opacity="1.0" stroke="#d4af37" stroke-width="1"/>
+<circle cx="248.0" cy="590.0" r="3.2" fill="#d4af37" fill-opacity="1.0" stroke="#d4af37" stroke-width="1"/>
+<text x="238.0" y="576.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">J1 position 2</text>
+<polyline points="258.0,590.0 290.0,590.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290.0" y="583.0" width="50.0" height="14.0" rx="1" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="315.0" y="578.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">330 ohm</text>
+<polyline points="340.0,590.0 700.0,590.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="700.0,640.0 403.0,640.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="387.0,640.0 200.0,640.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="387.0" y="628.0" width="5.0" height="24.0" rx="0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<rect x="398.0" y="628.0" width="5.0" height="24.0" rx="0" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="409.0" y="664.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">+</text>
+<text x="381.0" y="664.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">-</text>
+<text x="395.0" y="620.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">C2 470 uF 16 V</text>
+<polyline points="540.0,590.0 540.0,640.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="532.0,622.0 548.0,622.0 540.0,609.0" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<polyline points="532.0,608.0 548.0,608.0" fill="none" stroke="#222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528.0" y="612.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">D2 1N4148</text>
+<text x="528.0" y="626.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555">band to pin 1</text>
+<circle cx="540.0" cy="590.0" r="3.6" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<circle cx="540.0" cy="640.0" r="3.6" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="502.5" y="656.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#222">node K</text>
+<polyline points="870.0,640.0 990.0,640.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="870.0,690.0 990.0,690.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="700.0" y="743.0" width="170.0" height="136.0" rx="3" fill="#fffbe0" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="785.0" y="735.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#111">A  power button (4N35)</text>
+<text x="706.0" y="769.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">1 LED +</text>
+<text x="864.0" y="769.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">base 6</text>
+<text x="706.0" y="819.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">2 LED -</text>
+<text x="864.0" y="819.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">collector 5</text>
+<text x="706.0" y="869.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#333">3 nc</text>
+<text x="864.0" y="869.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#333">emitter 4</text>
+<polyline points="870.0,765.0 886.0,765.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="889.0" cy="765.0" r="3.0" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="876.0" y="756.0" font-size="10" text-anchor="start" font-weight="normal" fill="#e65100">own cut strip</text>
+<text x="192.0" y="769.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP2 drive</text>
+<circle cx="200.0" cy="765.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="192.0" y="819.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP3 normal</text>
+<circle cx="200.0" cy="815.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<polyline points="200.0,765.0 218.0,765.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="218.0" y="756.0" width="40.0" height="18.0" rx="3" fill="#333" fill-opacity="1.0" stroke="#111" stroke-width="1"/>
+<circle cx="228.0" cy="765.0" r="3.2" fill="#d4af37" fill-opacity="1.0" stroke="#d4af37" stroke-width="1"/>
+<circle cx="248.0" cy="765.0" r="3.2" fill="#d4af37" fill-opacity="1.0" stroke="#d4af37" stroke-width="1"/>
+<text x="238.0" y="751.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">J1 position 1</text>
+<polyline points="258.0,765.0 290.0,765.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="290.0" y="758.0" width="50.0" height="14.0" rx="1" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="315.0" y="753.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">330 ohm</text>
+<polyline points="340.0,765.0 700.0,765.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="700.0,815.0 403.0,815.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="387.0,815.0 200.0,815.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="387.0" y="803.0" width="5.0" height="24.0" rx="0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<rect x="398.0" y="803.0" width="5.0" height="24.0" rx="0" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.4"/>
+<text x="409.0" y="839.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">+</text>
+<text x="381.0" y="839.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">-</text>
+<text x="395.0" y="795.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">C1 470 uF 16 V</text>
+<polyline points="540.0,765.0 540.0,815.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="532.0,797.0 548.0,797.0 540.0,784.0" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<polyline points="532.0,783.0 548.0,783.0" fill="none" stroke="#222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528.0" y="787.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">D1 1N4148</text>
+<text x="528.0" y="801.0" font-size="10" text-anchor="end" font-weight="normal" fill="#555">band to pin 1</text>
+<circle cx="540.0" cy="765.0" r="3.6" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<circle cx="540.0" cy="815.0" r="3.6" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="502.5" y="831.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#222">node K</text>
+<polyline points="870.0,815.0 990.0,815.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="870.0,865.0 990.0,865.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220.0" y="688.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#555">no forced path for reset</text>
+<text x="192.0" y="869.0" font-size="11" text-anchor="end" font-weight="normal" fill="#222">GP7 forced-off</text>
+<circle cx="200.0" cy="865.0" r="3.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<polyline points="200.0,865.0 465.0,865.0 465.0,815.0" fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="465.0" cy="815.0" r="3.6" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="220.0" y="883.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#555">forced-off path: direct to node K, no capacitor</text>
+<rect x="1005.0" y="180.0" width="235.0" height="720.0" rx="8" fill="#ececec" fill-opacity="1.0" stroke="#bbb" stroke-width="1"/>
+<text x="1122.5" y="200.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">one Cat5e cable, 8 wires</text>
+<text x="1122.5" y="216.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#444">plain unshielded, fixed,</text>
+<text x="1122.5" y="230.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#444">in an outer sleeve, leaves the</text>
+<text x="1122.5" y="244.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#444">box through grommet h</text>
+<text x="1370.0" y="300.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">keyed 10-pin block (2 x 5)</text>
+<text x="1370.0" y="315.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#444">glued from socket strip</text>
+<text x="1370.0" y="328.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#444">on PANEL header pins 1 to 10</text>
+<rect x="1260.0" y="334.0" width="220.0" height="432.0" rx="4" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1.3"/>
+<rect x="1480.0" y="334.0" width="16.0" height="344.0" rx="2" fill="#cfd8dc" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1268.0" y="356.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">1</text>
+<text x="1290.0" y="356.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">HDD_LED+</text>
+<polyline points="990.0,235.0 1220.0,235.0 1220.0,352.0 1260.0,352.0" fill="none" stroke="#6d4c41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="349.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#6d4c41">brown</text>
+<text x="1474.0" y="361.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">D pin 1 via 2.2 k</text>
+<polyline points="1496.0,352.0 1510.0,352.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="356.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case disk LED +</text>
+<polyline points="1260.0,374.0 1480.0,374.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="400.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">2</text>
+<text x="1290.0" y="400.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">PLED+</text>
+<polyline points="990.0,410.0 1150.0,410.0 1150.0,396.0 1260.0,396.0" fill="none" stroke="#1565c0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="393.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#1565c0">blue</text>
+<text x="1474.0" y="405.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">C pin 1 via 2.2 k</text>
+<polyline points="1496.0,396.0 1510.0,396.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="400.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case power LED +</text>
+<polyline points="1260.0,418.0 1480.0,418.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="444.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">3</text>
+<text x="1290.0" y="444.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">HDD_LED-</text>
+<polyline points="990.0,285.0 1185.0,285.0 1185.0,440.0 1260.0,440.0" fill="none" stroke="#6d4c41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="437.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#6d4c41">brown</text>
+<text x="1474.0" y="449.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">D pin 2</text>
+<polyline points="1496.0,440.0 1510.0,440.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="444.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case disk LED -</text>
+<polyline points="1260.0,462.0 1480.0,462.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="488.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">4</text>
+<text x="1290.0" y="488.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">PLED-</text>
+<polyline points="990.0,460.0 1115.0,460.0 1115.0,484.0 1260.0,484.0" fill="none" stroke="#1565c0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="481.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#1565c0">blue</text>
+<text x="1474.0" y="493.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">C pin 2</text>
+<polyline points="1496.0,484.0 1510.0,484.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="488.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case power LED -</text>
+<polyline points="1260.0,506.0 1480.0,506.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="532.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">5</text>
+<text x="1290.0" y="532.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<polyline points="990.0,690.0 1060.0,690.0 1060.0,528.0 1260.0,528.0" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="525.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#2e7d32">green</text>
+<text x="1474.0" y="537.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">B pin 4</text>
+<polyline points="1496.0,528.0 1510.0,528.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="532.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case reset button</text>
+<polyline points="1260.0,550.0 1480.0,550.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="576.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">6</text>
+<text x="1290.0" y="576.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">PWRBTN#</text>
+<polyline points="990.0,815.0 1120.0,815.0 1120.0,572.0 1260.0,572.0" fill="none" stroke="#ef6c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="569.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#ef6c00">orange</text>
+<text x="1474.0" y="581.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">A pin 5</text>
+<polyline points="1496.0,572.0 1510.0,572.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="576.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case power button</text>
+<polyline points="1260.0,594.0 1480.0,594.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="620.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">7</text>
+<text x="1290.0" y="620.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">RSTCON#</text>
+<polyline points="990.0,640.0 1030.0,640.0 1030.0,616.0 1260.0,616.0" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="613.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#2e7d32">green</text>
+<text x="1474.0" y="625.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">B pin 5</text>
+<polyline points="1496.0,616.0 1510.0,616.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="620.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case reset button</text>
+<polyline points="1260.0,638.0 1480.0,638.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="664.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">8</text>
+<text x="1290.0" y="664.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<polyline points="990.0,865.0 1180.0,865.0 1180.0,660.0 1260.0,660.0" fill="none" stroke="#ef6c00" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1474.0" y="657.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#ef6c00">orange</text>
+<text x="1474.0" y="669.0" font-size="9.5" text-anchor="end" font-weight="normal" fill="#444">A pin 4</text>
+<polyline points="1496.0,660.0 1510.0,660.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1516.0" y="664.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">case power button</text>
+<polyline points="1260.0,682.0 1480.0,682.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="708.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">9</text>
+<text x="1290.0" y="708.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">NC</text>
+<text x="1474.0" y="708.0" font-size="10" text-anchor="end" font-weight="normal" fill="#444">hole open, not used</text>
+<polyline points="1260.0,726.0 1480.0,726.0" fill="none" stroke="#9db6cc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1268.0" y="752.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">10</text>
+<text x="1290.0" y="752.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#111">no pin</text>
+<circle cx="1466.0" cy="748.0" r="6.0" fill="#222" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1454.0" y="752.0" font-size="10" text-anchor="end" font-weight="normal" fill="#c62828">hole plugged (key)</text>
+<text x="1488.0" y="708.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">pass-through pin strip:</text>
+<text x="1488.0" y="722.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">the case's own plugs fit here</text>
+<text x="1260.0" y="798.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">One hole is plugged, so the block fits one way only.</text>
+<text x="1260.0" y="813.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">The pin order drawn is the Intel front panel layout, pins 1 to 10,</text>
+<text x="1260.0" y="828.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">which many desktop boards use. Check the target's board manual</text>
+<text x="1260.0" y="843.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">and confirm with the meter before fitting. A board with another</text>
+<text x="1260.0" y="858.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">layout needs a different block: open, audit theme 2.</text>
+<text x="1260.0" y="873.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">Opto pin 5 goes to the signal pin, pin 4 to its ground pin.</text>
+<text x="1645.0" y="160.0" font-size="12" text-anchor="start" font-weight="bold" fill="#111">PANEL header, pins 1 to 10</text>
+<text x="1645.0" y="176.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">drawn as the Intel front panel layout</text>
+<rect x="1645.0" y="200.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1668.0" y="217.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">2</text>
+<text x="1668.0" y="233.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">PLED+</text>
+<rect x="1691.0" y="200.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1714.0" y="217.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">4</text>
+<text x="1714.0" y="233.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">PLED-</text>
+<rect x="1737.0" y="200.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1760.0" y="217.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c62828">6</text>
+<text x="1760.0" y="233.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">PWRBTN#</text>
+<rect x="1783.0" y="200.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1806.0" y="217.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">8</text>
+<text x="1806.0" y="233.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">GND</text>
+<rect x="1829.0" y="200.0" width="46.0" height="46.0" rx="0" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1852.0" y="217.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">10</text>
+<text x="1852.0" y="233.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">no pin</text>
+<rect x="1645.0" y="246.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1668.0" y="263.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">1</text>
+<text x="1668.0" y="279.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">HDD_LED+</text>
+<rect x="1691.0" y="246.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1714.0" y="263.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">3</text>
+<text x="1714.0" y="279.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">HDD_LED-</text>
+<rect x="1737.0" y="246.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1760.0" y="263.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">5</text>
+<text x="1760.0" y="279.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">GND</text>
+<rect x="1783.0" y="246.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1806.0" y="263.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c62828">7</text>
+<text x="1806.0" y="279.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">RSTCON#</text>
+<rect x="1829.0" y="246.0" width="46.0" height="46.0" rx="0" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="1852.0" y="263.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">9</text>
+<text x="1852.0" y="279.0" font-size="7" text-anchor="middle" font-weight="normal" fill="#333">NC</text>
+<polygon points="1645.0,292.0 1657.0,292.0 1645.0,280.0" fill="#111"/>
+<text x="1645.0" y="308.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">triangle: pin 1 corner, marked on the block</text>
+<text x="1645.0" y="323.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">pin 10 has no pin on the header</text>
+<text x="1645.0" y="338.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#444">pins 11 to 20 are not used here</text>
+<text x="1645.0" y="400.0" font-size="13" text-anchor="start" font-weight="bold" fill="#111">Link J1</text>
+<text x="1645.0" y="420.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">A 2 x 2 pin header with two shunts,</text>
+<text x="1645.0" y="436.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">in the GP2 and GP14 lines, on the</text>
+<text x="1645.0" y="452.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">control board on the shelf. It is</text>
+<text x="1645.0" y="468.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">reached from above with the lid off.</text>
+<text x="1645.0" y="484.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Both shunts off: no press of either</text>
+<text x="1645.0" y="500.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">button is possible.</text>
+<text x="1645.0" y="516.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">The shunts come off first whenever</text>
+<text x="1645.0" y="532.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">the lid is off beside a running target.</text>
+<text x="1645.0" y="548.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">They stay off during service work and</text>
+<text x="1645.0" y="564.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">while the control board is flashed.</text>
+<text x="1645.0" y="605.0" font-size="13" text-anchor="start" font-weight="bold" fill="#111">Polarity</text>
+<text x="1645.0" y="625.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">C1, C2: 470 uF 16 V, lying flat.</text>
+<text x="1645.0" y="641.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">+ leg toward node K (pin 2),</text>
+<text x="1645.0" y="657.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">- leg toward GP3 or GP15.</text>
+<text x="1645.0" y="673.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">D1, D2: band (cathode) on pin 1,</text>
+<text x="1645.0" y="689.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">other end on node K.</text>
+<rect x="1637.0" y="726.0" width="246.0" height="120.0" rx="4" fill="#fff5f5" fill-opacity="1.0" stroke="#c62828" stroke-width="1.6"/>
+<text x="1645.0" y="746.0" font-size="13" text-anchor="start" font-weight="bold" fill="#c62828">Firmware rule</text>
+<text x="1645.0" y="766.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">GP3, GP7 and GP15 are only ever an</text>
+<text x="1645.0" y="782.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">input or driven low, never high.</text>
+<text x="1645.0" y="798.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Driving one high puts reverse voltage</text>
+<text x="1645.0" y="814.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">on C1 or C2.</text>
+<text x="1645.0" y="830.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">GP2 and GP14 are low at rest.</text>
+<rect x="40.0" y="945.0" width="760.0" height="240.0" rx="6" fill="#fbfbfb" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="54.0" y="969.0" font-size="14" text-anchor="start" font-weight="bold" fill="#111">How a press works</text>
+<text x="56.0" y="991.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Normal power press: GP2 high and GP3 low. C1 charges and the current stops by itself, so the</text>
+<text x="56.0" y="1008.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">press ends after about 0.3 to 0.7 s whatever the firmware does (330 ohm x 470 uF = 0.155 s time constant).</text>
+<text x="56.0" y="1026.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">D1 empties C1 through the 330 ohm when GP2 goes low, so the next press is full length.</text>
+<text x="56.0" y="1043.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">D1 carries no current while a press is held.</text>
+<text x="56.0" y="1061.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Forced-off: GP2 high and GP7 low, held 5 s by the firmware. The board turns off after 4 s held.</text>
+<text x="56.0" y="1078.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">GP7 is an input at every other time. This path is used only for a deliberate forced-off.</text>
+<text x="56.0" y="1096.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Reset: GP14 high and GP15 low. C2 ends the press and D2 empties C2 in the same way.</text>
+<text x="56.0" y="1113.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">No forced path: a reset never needs to be held.</text>
+<text x="56.0" y="1131.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">At rest GP2 and GP3 are driven low, which empties C1 through D1, and GP7 is an input. Left as inputs,</text>
+<text x="56.0" y="1148.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">C1 stays charged and the next press is short or missing, never longer. GP14, GP15, C2 and D2 work the</text>
+<text x="56.0" y="1166.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">same way. A press on either path needs two pins in the right state together, and the J1 shunt in place.</text>
+<rect x="820.0" y="945.0" width="520.0" height="240.0" rx="6" fill="#fbfbfb" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="834.0" y="969.0" font-size="14" text-anchor="start" font-weight="bold" fill="#111">Control board pins on this sheet</text>
+<text x="836.0" y="993.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP2</text>
+<text x="890.0" y="993.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">power press drive: J1 position 1, 330 ohm, A pin 1</text>
+<text x="836.0" y="1013.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP3</text>
+<text x="890.0" y="1013.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">power press return, normal: A pin 2 through C1</text>
+<text x="836.0" y="1033.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP7</text>
+<text x="890.0" y="1033.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">power press return, forced-off: A pin 2 direct</text>
+<text x="836.0" y="1053.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP14</text>
+<text x="890.0" y="1053.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">reset press drive: J1 position 2, 330 ohm, B pin 1</text>
+<text x="836.0" y="1073.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP15</text>
+<text x="890.0" y="1073.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">reset press return: B pin 2 through C2</text>
+<text x="836.0" y="1093.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP4</text>
+<text x="890.0" y="1093.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">power LED sense in, from C pin 5, pull-up on</text>
+<text x="836.0" y="1113.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP5</text>
+<text x="890.0" y="1113.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">HDD LED sense in, from D pin 5, pull-up on</text>
+<text x="836.0" y="1133.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#111">GP1, GP6, GP13, GP26</text>
+<text x="1000.0" y="1133.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">empty, guards beside the press pins</text>
+<text x="836.0" y="1171.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Confirm every pad against the board's own markings before soldering.</text>
+<rect x="1360.0" y="945.0" width="520.0" height="240.0" rx="6" fill="#fbfbfb" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="1374.0" y="969.0" font-size="14" text-anchor="start" font-weight="bold" fill="#111">What a fault does</text>
+<circle cx="1380.0" cy="989.0" r="4.0" fill="#2e7d32" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="993.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Cable cut or unplugged: nothing happens.</text>
+<circle cx="1380.0" cy="1011.0" r="4.0" fill="#2e7d32" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="1015.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Box off, rebooting or control board reset: nothing happens.</text>
+<text x="1392.0" y="1031.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">A press needs GP2 high with GP3 or GP7 low, and J1 fitted.</text>
+<circle cx="1380.0" cy="1049.0" r="4.0" fill="#2e7d32" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="1053.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Control board hangs during a normal press: C1 still ends</text>
+<text x="1392.0" y="1069.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">the press after about 0.3 to 0.7 s.</text>
+<circle cx="1380.0" cy="1087.0" r="4.0" fill="#c62828" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="1091.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">PWRBTN# joined to any - wire of the cable: a power button</text>
+<text x="1392.0" y="1107.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">press. Held 4 s: forced power off.</text>
+<circle cx="1380.0" cy="1125.0" r="4.0" fill="#c62828" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="1129.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">A reset wire joined to a - wire: instant reset.</text>
+<circle cx="1380.0" cy="1147.0" r="4.0" fill="#2e7d32" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1392.0" y="1151.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#222">Blue or brown pair shorted: that LED reads off.</text>
+<rect x="40.0" y="1205.0" width="1840.0" height="285.0" rx="6" fill="#fbfbfb" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="54.0" y="1231.0" font-size="15" text-anchor="start" font-weight="bold" fill="#111">Build steps that keep the orange and green pairs from ever joining by accident</text>
+<circle cx="66.0" cy="1259.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1263.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">1</text>
+<text x="86.0" y="1263.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Fixed cable</text>
+<text x="230.0" y="1263.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">No plug at the box end. The cable passes a grommet and is held by a cable tie inside, so a pull cannot reach the solder joints.</text>
+<circle cx="66.0" cy="1285.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1289.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<text x="86.0" y="1289.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Short inside run</text>
+<text x="230.0" y="1289.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">The opto board sits at the back of the shelf, close to the grommet (see KVM-MEC-002). Each of the eight wire ends gets its own heat-shrink sleeve.</text>
+<circle cx="66.0" cy="1311.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1315.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">3</text>
+<text x="86.0" y="1315.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Closed sleeve</text>
+<text x="230.0" y="1315.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">The opto board (optocouplers, 2.2 k resistors, cable end) goes inside a closed insulating sleeve. No loose strand, screw or tool can reach its pins. Pin 6 of every 4N35 sits on its own cut strip, nothing connected.</text>
+<circle cx="66.0" cy="1337.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1341.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">4</text>
+<text x="86.0" y="1341.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Plain Cat5e</text>
+<text x="230.0" y="1341.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Unshielded cable has no grounded foil or braid. The only wire PWRBTN# can touch to make a press is one of the four - wires.</text>
+<circle cx="66.0" cy="1363.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1367.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">5</text>
+<text x="86.0" y="1367.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Cable route</text>
+<text x="230.0" y="1367.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Outer sleeve over the cable. Keep it clear of doors, chair wheels, the target's lid edge and fan blades.</text>
+<circle cx="66.0" cy="1389.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1393.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">6</text>
+<text x="86.0" y="1393.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Keyed block</text>
+<text x="230.0" y="1393.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">One 10-pin block on header pins 1 to 10 in place of four loose 2-pin sockets. One hole is plugged so it fits one way only. The case's own plugs go on its pass-through strip.</text>
+<circle cx="66.0" cy="1415.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1419.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">7</text>
+<text x="86.0" y="1419.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Service rule</text>
+<text x="230.0" y="1419.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">With the lid off beside a running target, pull both J1 shunts first. They stay off during service work and while the control board is being flashed.</text>
+<circle cx="66.0" cy="1441.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1445.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">8</text>
+<text x="86.0" y="1445.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Guard rules</text>
+<text x="230.0" y="1445.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">The KVM carries its own guards (build plan section 6.3). Nothing here depends on a setting inside the target.</text>
+<text x="54.0" y="1477.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#c62828">Limit: a cable crushed or cut hard enough to join PWRBTN# to a - wire still presses the button. These steps make that unlikely. They cannot remove it.</text>
+<rect x="40.0" y="1510.0" width="1840.0" height="190.0" rx="6" fill="#fbfbfb" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="54.0" y="1536.0" font-size="15" text-anchor="start" font-weight="bold" fill="#111">Bench tests, before the cable goes on the target</text>
+<circle cx="66.0" cy="1564.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1568.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">1</text>
+<text x="86.0" y="1568.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Loose opto board</text>
+<text x="230.0" y="1568.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Meter in diode mode across pins 4 and 5 of each optocoupler, both ways. It reads open (OL) both ways.</text>
+<circle cx="66.0" cy="1590.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1594.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<text x="86.0" y="1594.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Pin 2 to pin 5</text>
+<text x="230.0" y="1594.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">On the same board, pin 2 to pin 5 of each optocoupler reads open (OL).</text>
+<circle cx="66.0" cy="1616.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1620.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">3</text>
+<text x="86.0" y="1620.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Dummy pull-up</text>
+<text x="230.0" y="1620.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">A 15 k pull-up from the control board's 3V3 to A pin 5 and to B pin 5, then the same with 2.2 k. Pin 5 goes low on a commanded press only, and a normal press ends by itself.</text>
+<circle cx="66.0" cy="1642.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1646.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">4</text>
+<text x="86.0" y="1646.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Beep across pairs</text>
+<text x="230.0" y="1646.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Meter in beep mode across the orange pair, then the green pair, at the block. No beep at rest, at box power on, at power off, during a zotac reboot. Beep only on a commanded press.</text>
+<circle cx="66.0" cy="1668.0" r="12.0" fill="#111" fill-opacity="1.0" stroke="#fff" stroke-width="2"/>
+<text x="66.0" y="1672.5" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#fff">5</text>
+<text x="86.0" y="1672.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#111">Beep to the case</text>
+<text x="230.0" y="1672.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">With the cable unplugged from the target, no button wire (the orange and green pairs) beeps to the case.</text>
+<rect x="40.0" y="1720.0" width="1440.0" height="90.0" rx="6" fill="#f4f4f4" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="54.0" y="1742.0" font-size="14" text-anchor="start" font-weight="bold" fill="#111">COM serial link: only a cable, two-way (wiring on KVM-ELE-002 rev F)</text>
+<rect x="60.0" y="1758.0" width="300.0" height="36.0" rx="4" fill="#cfe2f7" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="210.0" y="1781.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#111">USB to RS232 adapter, back socket m</text>
+<polyline points="360.0,1776.0 380.0,1776.0" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="380.0" y="1758.0" width="250.0" height="36.0" rx="4" fill="#dddddd" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="505.0" y="1781.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#111">its 1.5 m lead, 9-pin plug</text>
+<polyline points="630.0,1776.0 650.0,1776.0" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="650.0" y="1758.0" width="280.0" height="36.0" rx="4" fill="#eeeeee" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="790.0" y="1781.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#111">9-pin D socket in a backshell</text>
+<polyline points="930.0,1776.0 950.0,1776.0" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="950.0" y="1758.0" width="220.0" height="36.0" rx="4" fill="#eeeeee" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1060.0" y="1781.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#111">ribbon: TXD, RXD, GND</text>
+<polyline points="1170.0,1776.0 1190.0,1776.0" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1190.0" y="1758.0" width="270.0" height="36.0" rx="4" fill="#e3f2fd" fill-opacity="1.0" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="1781.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#111">10-pin socket on the COM header</text>
+<text x="1500.0" y="1740.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">No board at the target for serial.</text>
+<text x="1500.0" y="1758.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ribbon wire 2 (data to the target) is an ordinary</text>
+<text x="1500.0" y="1776.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">wire of the lead. The KVM never sends a BREAK</text>
+<text x="1500.0" y="1794.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(guard rule G-3).</text>
+</svg>
